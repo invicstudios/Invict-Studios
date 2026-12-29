@@ -28,6 +28,137 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .notice{margin:0 0 22px;padding:12px 14px;background:#29203c;border:1px solid #61458c;border-radius:10px;color:#e5d8ff;font-size:.85rem}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.hero{padding-top:55px}}
 @media(max-width:520px){.grid{gap:12px}.cover{height:185px}.actions .btn:first-child{display:none}.banner{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+/* Search bar */
+.comic-search{
+  position:relative;
+  margin-bottom:26px;
+}
+
+.comic-search input{
+  width:100%;
+  padding:14px 18px 14px 48px;
+  background:#29203c;
+  border:1px solid #61458c;
+  border-radius:10px;
+  color:#fff;
+  font:inherit;
+}
+
+.comic-search input::placeholder{
+  color:#e5d8ff;
+}
+
+.search-icon{
+  position:absolute;
+  left:17px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#e5d8ff;
+  font-size:1.5rem;
+}
+
+/* Collection heading */
+.carousel-heading{
+  margin-bottom:14px;
+}
+
+.carousel-heading h3{
+  color:var(--purple);
+  font-size:1.2rem;
+  margin:0;
+}
+
+/* Wide horizontal carousel border */
+.carousel-shell{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:16px;
+  background:#10101a;
+  border:1px solid var(--purple);
+  border-radius:16px;
+}
+
+/* Arrows stay on either side */
+.carousel-arrow{
+  flex:0 0 40px;
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--purple);
+  border-radius:10px;
+  background:#211a30;
+  color:#fff;
+  font-size:1.3rem;
+  cursor:pointer;
+}
+
+/* Comics stay in one horizontal row */
+.comic-carousel{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:nowrap;
+  flex:1 1 auto;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  gap:16px;
+  scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+}
+
+.comic-carousel::-webkit-scrollbar{
+  display:none;
+}
+
+/* Portrait rectangular comic cards */
+.comic-carousel .comic{
+  flex:0 0 180px;
+  min-width:180px;
+  scroll-snap-align:start;
+}
+
+.comic-carousel .cover{
+  height:250px;
+}
+
+/* No results message */
+.no-results{
+  color:var(--muted);
+  text-align:center;
+  padding:22px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+@media(max-width:520px){
+  .carousel-shell{
+    gap:8px;
+    padding:10px 6px;
+  }
+
+  .carousel-arrow{
+    flex:0 0 32px;
+    width:32px;
+    height:38px;
+  }
+
+  .comic-carousel .comic{
+    flex-basis:150px;
+    min-width:150px;
+  }
+
+  .comic-carousel .cover{
+    height:210px;
+  }
+}
 </style>
 </head>
 <body>
