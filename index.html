@@ -42,15 +42,88 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <p>Discover original comics and licensed manhwa, follow every chapter, and bring your favourite worlds home with exclusive merchandise.</p>
 <div class="hero-buttons"><a class="btn primary" href="#comics">Explore Comics&nbsp; →</a><a class="btn" href="#shop">Visit Store</a></div>
 </div></div>
-<section id="comics"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Find your next obsession</div><h2>Featured stories</h2></div><a class="small-link" href="#genres">Browse genres →</a></div>
-<p class="notice">Preview content: these are design placeholders. Replace them with comics you own or are licensed to publish.</p>
-<div class="grid">
-<article class="comic"><div class="cover art1"><strong>Crimson Eclipse</strong></div><div class="comic-info"><span class="tag">Action</span><span class="tag">Fantasy</span><p>Original series · Coming soon</p></div></article>
-<article class="comic"><div class="cover art2"><strong>Echoes of Eternity</strong></div><div class="comic-info"><span class="tag">Adventure</span><span class="tag">Drama</span><p>Original series · Coming soon</p></div></article>
-<article class="comic"><div class="cover art3"><strong>Iron Lotus</strong></div><div class="comic-info"><span class="tag">Martial arts</span><span class="tag">Action</span><p>Creator partnership · Coming soon</p></div></article>
-<article class="comic"><div class="cover art4"><strong>Moonlit Oath</strong></div><div class="comic-info"><span class="tag">Romance</span><span class="tag">Supernatural</span><p>Original series · Coming soon</p></div></article>
-</div></div></section>
+
+<section id="comics">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Find your next obsession</div>
+        <h2>Featured stories</h2>
+        <p>Discover your next favourite comic or manhwa.</p>
+      </div>
+      <a class="small-link" href="#genres">Browse genres →</a>
+    </div>
+
+    <p class="notice">
+      Preview content: these are design placeholders. Replace them with comics you own or are licensed to publish.
+    </p>
+
+    <div class="comic-search">
+      <span class="search-icon">⌕</span>
+      <input
+        type="search"
+        id="comicSearch"
+        placeholder="Search comics and manhwa..."
+        aria-label="Search comics and manhwa"
+      >
+    </div>
+
+    <div class="carousel-heading">
+      <h3>Our collection</h3>
+      <div class="carousel-controls">
+        <button class="carousel-arrow" id="comicPrev" type="button" aria-label="Previous comics">←</button>
+        <button class="carousel-arrow" id="comicNext" type="button" aria-label="Next comics">→</button>
+      </div>
+    </div>
+
+    <div class="comic-carousel" id="comicCarousel">
+
+      <article class="comic" data-title="Crimson Eclipse" data-genres="action fantasy">
+        <div class="cover art1"><strong>Crimson Eclipse</strong></div>
+        <div class="comic-info">
+          <span class="tag">Action</span>
+          <span class="tag">Fantasy</span>
+          <p>Original series · Coming soon</p>
+        </div>
+      </article>
+
+      <article class="comic" data-title="Echoes of Eternity" data-genres="adventure drama">
+        <div class="cover art2"><strong>Echoes of Eternity</strong></div>
+        <div class="comic-info">
+          <span class="tag">Adventure</span>
+          <span class="tag">Drama</span>
+          <p>Original series · Coming soon</p>
+        </div>
+      </article>
+
+      <article class="comic" data-title="Iron Lotus" data-genres="martial arts action">
+        <div class="cover art3"><strong>Iron Lotus</strong></div>
+        <div class="comic-info">
+          <span class="tag">Martial arts</span>
+          <span class="tag">Action</span>
+          <p>Creator partnership · Coming soon</p>
+        </div>
+      </article>
+
+      <article class="comic" data-title="Moonlit Oath" data-genres="romance supernatural">
+        <div class="cover art4"><strong>Moonlit Oath</strong></div>
+        <div class="comic-info">
+          <span class="tag">Romance</span>
+          <span class="tag">Supernatural</span>
+          <p>Original series · Coming soon</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p id="noComicResults" class="no-results" hidden>
+      No comics found. Try another search.
+    </p>
+
+  </div>
+</section>
+
 <section id="genres"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Find a story that matches your taste.</div><h2>Browse by genre</h2></div></div><div class="genre-list"><span class="genre">Action</span><span class="genre">Adventure</span><span class="genre">Fantasy</span><span class="genre">Romance</span><span class="genre">Drama</span><span class="genre">Comedy</span><span class="genre">Horror</span><span class="genre">Sci-fi</span><span class="genre">Mystery</span><span class="genre">Slice of life</span></div></div></section>
 <section id="shop"><div class="wrap"><div class="banner"><div><div class="eyebrow">Wear your fandom</div><h2>The Invict merchandise store</h2><p>Apparel, prints, collectibles and creator-designed goods inspired by the stories you love.</p></div><a class="btn primary" href="#join">Coming soon&nbsp; →</a></div></div></section>
 <section id="join"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Be part of the story</div><h2>Your reading journey starts here</h2><p>Reader accounts, bookmarks, chapter access and creator updates are planned for the next build stage.</p></div><a class="btn primary" href="mailto:hello@invictstudios.example">Contact the team</a></div></div></section>
