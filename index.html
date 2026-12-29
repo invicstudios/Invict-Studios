@@ -478,4 +478,99 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">About us</div><h2>Built for stories and the people who create them.</h2><p>Invict Studios is an independent comic and manhwa platform. We publish original work and licensed stories.</p></div></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Invict Studios. All rights reserved.</span><span>Comics · Manhwa · Merchandise</span></div></footer>
+<script>
+const comicDetails = {
+  "Crimson Eclipse": {
+    art: "art1",
+    genres: ["Action", "Fantasy"],
+    description: "An original fantasy adventure. More story details coming soon.",
+    author: "Invict Studios",
+    chapters: 3
+  },
+  "Echoes of Eternity": {
+    art: "art2",
+    genres: ["Adventure", "Drama"],
+    description: "An original adventure and drama series. More story details coming soon.",
+    author: "Invict Studios",
+    chapters: 3
+  },
+  "Iron Lotus": {
+    art: "art3",
+    genres: ["Martial Arts", "Action"],
+    description: "A martial arts story. More story details coming soon.",
+    author: "Creator Partnership",
+    chapters: 3
+  },
+  "Moonlit Oath": {
+    art: "art4",
+    genres: ["Romance", "Supernatural"],
+    description: "An original romance and supernatural series. More story details coming soon.",
+    author: "Invict Studios",
+    chapters: 3
+  }
+};
+
+const detailsOverlay = document.getElementById("detailsOverlay");
+const detailsClose = document.getElementById("detailsClose");
+
+document.querySelectorAll(".comic").forEach(comic => {
+  comic.addEventListener("click", () => {
+    const title = comic.dataset.title;
+    const details = comicDetails[title];
+
+    if (!details) return;
+
+    document.getElementById("detailsTitle").textContent = title;
+    document.getElementById("detailsCoverTitle").textContent = title;
+
+    const cover = document.getElementById("detailsCover");
+    cover.className = "details-cover " + details.art;
+
+    document.getElementById("detailsDescription").textContent = details.description;
+    document.getElementById("detailsAuthor").textContent = details.author;
+
+    const genres = document.getElementById("detailsGenres");
+    genres.innerHTML = "";
+
+    details.genres.forEach(genre => {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = genre;
+      genres.appendChild(tag);
+    });
+
+    const chapters = document.getElementById("detailsChapterList");
+    chapters.innerHTML = "";
+
+    for (let i = 1; i <= details.chapters; i++) {
+      const chapter = document.createElement("div");
+      chapter.className = "chapter-item";
+      chapter.innerHTML = `<span>Chapter ${i}</span><span>Coming soon</span>`;
+      chapters.appendChild(chapter);
+    }
+
+    detailsOverlay.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+});
+
+function closeComicDetails() {
+  detailsOverlay.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+detailsClose.addEventListener("click", closeComicDetails);
+
+detailsOverlay.addEventListener("click", event => {
+  if (event.target === detailsOverlay) {
+    closeComicDetails();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && detailsOverlay.classList.contains("active")) {
+    closeComicDetails();
+  }
+});
+</script>
 </body></html>
