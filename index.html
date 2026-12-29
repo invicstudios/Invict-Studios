@@ -158,6 +158,148 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   .comic-carousel .cover{
     height:210px;
   }
+ }  
+/* Manhwa Details Overlay */
+.details-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.82);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.details-overlay.active{
+  display:flex;
+}
+
+/* Main square panel */
+.details-panel{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:min(900px,92vw);
+  aspect-ratio:1 / 1;
+  max-height:88vh;
+  background:var(--panel);
+  border:1px solid var(--purple);
+  border-radius:18px;
+  overflow:hidden;
+}
+
+/* Left section - Cover */
+.details-cover{
+  min-width:0;
+  height:100%;
+  background:var(--art);
+  display:flex;
+  align-items:end;
+  padding:24px;
+}
+
+/* Right side - Information and chapters */
+.details-content{
+  min-width:0;
+  min-height:0;
+  display:grid;
+  grid-template-rows:1fr 1fr;
+}
+
+/* Section 2 - Comic information */
+.details-info{
+  padding:28px;
+  overflow-y:auto;
+  border-bottom:1px solid var(--line);
+}
+
+.details-info h2{
+  font-size:1.8rem;
+  margin:0 0 12px;
+}
+
+.details-info p{
+  color:var(--muted);
+}
+
+.details-rating{
+  color:#ffc857;
+  letter-spacing:3px;
+}
+
+/* Section 3 - Chapters */
+.details-chapters{
+  padding:22px 28px;
+  min-height:0;
+  overflow-y:auto;
+}
+
+.details-chapters h3{
+  margin:0 0 14px;
+}
+
+.chapter-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px;
+  margin-bottom:8px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+
+/* Close button */
+.details-close{
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:2;
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:#090910dd;
+  color:white;
+  font-size:1.3rem;
+  cursor:pointer;
+}
+
+/* Mobile layout */
+@media(max-width:650px){
+  .details-overlay{
+    padding:10px;
+  }
+
+  .details-panel{
+    width:100%;
+    aspect-ratio:auto;
+    height:90vh;
+    max-height:90vh;
+    grid-template-columns:1fr;
+    grid-template-rows:38% 62%;
+  }
+
+  .details-cover{
+    padding:16px;
+  }
+
+  .details-content{
+    grid-template-rows:1fr 1fr;
+  }
+
+  .details-info{
+    padding:18px;
+  }
+
+  .details-info h2{
+    font-size:1.4rem;
+  }
+
+  .details-chapters{
+    padding:16px 18px;
+  }
 }
 </style>
 </head>
@@ -261,6 +403,74 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
   </div>
 </section>
+
+<!-- Manhwa Details Overlay -->
+<div class="details-overlay" id="detailsOverlay">
+
+  <div class="details-panel">
+
+    <!-- Close button -->
+    <button
+      class="details-close"
+      id="detailsClose"
+      type="button"
+      aria-label="Close details"
+    >×</button>
+
+    <!-- Section 1: Cover artwork -->
+    <div class="details-cover art1" id="detailsCover">
+      <strong id="detailsCoverTitle">Crimson Eclipse</strong>
+    </div>
+
+    <!-- Right side -->
+    <div class="details-content">
+
+      <!-- Section 2: Comic information -->
+      <div class="details-info">
+        <h2 id="detailsTitle">Crimson Eclipse</h2>
+
+        <div id="detailsGenres">
+          <span class="tag">Action</span>
+          <span class="tag">Fantasy</span>
+        </div>
+
+        <p id="detailsDescription">
+          An original fantasy adventure. More story details coming soon.
+        </p>
+
+        <p><strong>Author:</strong> <span id="detailsAuthor">Invict Studios</span></p>
+
+        <div class="details-rating" id="detailsRating">
+          ★★★★★
+        </div>
+      </div>
+
+      <!-- Section 3: Chapters -->
+      <div class="details-chapters">
+        <h3>Chapters</h3>
+
+        <div id="detailsChapterList">
+          <div class="chapter-item">
+            <span>Chapter 1</span>
+            <span>Coming soon</span>
+          </div>
+
+          <div class="chapter-item">
+            <span>Chapter 2</span>
+            <span>Coming soon</span>
+          </div>
+
+          <div class="chapter-item">
+            <span>Chapter 3</span>
+            <span>Coming soon</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
 
 <section id="genres"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Find a story that matches your taste.</div><h2>Browse by genre</h2></div></div><div class="genre-list"><span class="genre">Action</span><span class="genre">Adventure</span><span class="genre">Fantasy</span><span class="genre">Romance</span><span class="genre">Drama</span><span class="genre">Comedy</span><span class="genre">Horror</span><span class="genre">Sci-fi</span><span class="genre">Mystery</span><span class="genre">Slice of life</span></div></div></section>
 <section id="shop"><div class="wrap"><div class="banner"><div><div class="eyebrow">Wear your fandom</div><h2>The Invict merchandise store</h2><p>Apparel, prints, collectibles and creator-designed goods inspired by the stories you love.</p></div><a class="btn primary" href="#join">Coming soon&nbsp; →</a></div></div></section>
