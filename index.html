@@ -426,7 +426,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   border-color:var(--purple);
   background:#211a30;
 }
+.reader-navigation button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
 
+.reader-navigation button:disabled:hover{
+  border-color:var(--line);
+  background:var(--panel2);
+}
 /* Mobile Reader Layout */
 @media(max-width:520px){
   .reader-header{
@@ -784,10 +792,126 @@ detailsOverlay.addEventListener("click", event => {
   }
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && detailsOverlay.classList.contains("active")) {
-    closeComicDetails();
+// Chapter Reader Elements
+const readerOverlay = document.getElementById("readerOverlay");
+const readerClose = document.getElementById("readerClose");
+const readerComicTitle = document.getElementById("readerComicTitle");
+const readerChapterTitle = document.getElementById("readerChapterTitle");
+
+const previousChapter = document.getElementById("previousChapter");
+const nextChapter = document.getElementById("nextChapter");
+const returnToDetails = document.getElementById("returnToDetails");
+
+let currentComicTitle = "";
+let currentChapter = 1;
+
+// Update the reader information
+function updateReader() {
+  const details = comicDetails[currentComicTitle];
+
+  readerComicTitle.textContent = currentComicTitle;
+  readerChapterTitle.textContent = `Chapter ${currentChapter}`;
+
+  previousChapter.disabled = currentChapter === 1;
+  nextChapter.disabled = currentChapter === details.chapters;
+}
+
+// Open a chapter when its button is clicked
+document.getElementById("detailsChapterList").addEventListener("click", event => {
+  const chapterButton = event.target.closest(".chapter-item");
+
+  if (!chapterButton || chapterButton.tagName !== "BUTTON") return;
+
+  currentComicTitle = chapterButton.dataset.comic;
+  currentChapter = Number(chapterButton.dataset.chapter);
+
+  updateReader();
+
+  readerOverlay.classList.add("active");
+});
+
+// Close the reader and return to comic details
+function closeReader() {
+  readerOverlay.classList.remove("active");
+}
+
+// Close button
+readerClose.addEventListener("click", closeReader);
+
+// Return to comic details button
+returnToDetails.addEventListener("click", closeReader);
+
+// Previous chapter
+previousChapter.addEventListener("click", () => {
+  if (currentChapter > 1) {
+    currentChapter--;
+    updateReader();
   }
 });
+
+// Next chapter
+nextChapter.addEventListener("click", () => {
+  const details = comicDetails[currentComicTitle];
+
+  if (currentChapter < details.chapters) {
+    currentChapter++;
+    updateReader();
+  }
+});
+
+// Escape key closes the reader first, then comic details
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    if (readerOverlay.classList.contains("active")) {
+      closeReader();
+    } else if (detailsOverlay.classList.contains("active")) {
+      closeComicDetails();
+    }
+  }
+});
+
+// Comic Search
+const comicSearch = document.getElementById("comicSearch");
+const comicCarousel = document.getElementById("comicCarousel");
+const noComicResults = document.getElementById("noComicResults");
+
+const comicCards = comicCarousel.querySelectorAll(".comic");
+
+comicSearch.addEventListener("input", () => {
+  const searchTerm = comicSearch.value.toLowerCase().trim();
+  let visibleComics = 0;
+
+  comicCards.forEach(comic => {
+    const title = comic.dataset.title.toLowerCase();
+    const genres = comic.dataset.genres.toLowerCase();
+
+    const matches = title.includes(searchTerm) ||
+                    genres.includes(searchTerm);
+
+    comic.style.display = matches ? "" : "none";
+
+    if (matches) {
+      visibleComics++;
+    }
+  });
+
+  noComicResults.hidden = visibleComics !== 0;
+});
+
+// Carousel Navigation
+document.getElementById("comicPrev").addEventListener("click", () => {
+  comicCarousel.scrollBy({
+    left: -220,
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("comicNext").addEventListener("click", () => {
+  comicCarousel.scrollBy({
+    left: 220,
+    behavior: "smooth"
+  });
+});
+
 </script>
 </body></html>
