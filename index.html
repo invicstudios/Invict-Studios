@@ -579,16 +579,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
   <div class="genre-dropdown" id="genreDropdown">
     <div class="genre-carousel" id="genreCarousel">
-      <a href="#comics" class="genre">Action</a>
-      <a href="#comics" class="genre">Adventure</a>
-      <a href="#comics" class="genre">Fantasy</a>
-      <a href="#comics" class="genre">Romance</a>
-      <a href="#comics" class="genre">Drama</a>
-      <a href="#comics" class="genre">Comedy</a>
-      <a href="#comics" class="genre">Horror</a>
-      <a href="#comics" class="genre">Sci-fi</a>
-      <a href="#comics" class="genre">Mystery</a>
-      <a href="#comics" class="genre">Slice of life</a>
+     <a href="#comics" class="genre" data-genre="action">Action</a>
+<a href="#comics" class="genre" data-genre="adventure">Adventure</a>
+<a href="#comics" class="genre" data-genre="fantasy">Fantasy</a>
+<a href="#comics" class="genre" data-genre="romance">Romance</a>
+<a href="#comics" class="genre" data-genre="drama">Drama</a>
+<a href="#comics" class="genre" data-genre="comedy">Comedy</a>
+<a href="#comics" class="genre" data-genre="horror">Horror</a>
+<a href="#comics" class="genre" data-genre="sci-fi">Sci-fi</a>
+<a href="#comics" class="genre" data-genre="mystery">Mystery</a>
+<a href="#comics" class="genre" data-genre="slice-of-life">Slice of life</a>
     </div>
   </div>
 </header>
@@ -622,9 +622,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     </div>
 
     <!-- Collection heading -->
-    <div class="carousel-heading">
-      <h3>Our collection</h3>
-    </div>
+   <div class="carousel-heading">
+  <h3 id="collectionHeading">Our collection</h3>
+</div>
 
     <!-- Comic carousel -->
     <div class="carousel-shell">
@@ -1005,7 +1005,13 @@ const noComicResults = document.getElementById("noComicResults");
 
 const comicCards = comicCarousel.querySelectorAll(".comic");
 
-comicSearch.addEventListener("input", () => {
+comicSearch.addEventListener("input", filterComics);
+// Genre Filtering
+const collectionHeading = document.getElementById("collectionHeading");
+
+let selectedGenre = "";
+
+function filterComics() {
   const searchTerm = comicSearch.value.toLowerCase().trim();
   let visibleComics = 0;
 
@@ -1013,19 +1019,25 @@ comicSearch.addEventListener("input", () => {
     const title = comic.dataset.title.toLowerCase();
     const genres = comic.dataset.genres.toLowerCase();
 
-    const matches = title.includes(searchTerm) ||
-                    genres.includes(searchTerm);
+    const matchesSearch = title.includes(searchTerm) ||
+                          genres.includes(searchTerm);
+
+    const matchesGenre = !selectedGenre ||
+                     genres.split(/\s+/).includes(selectedGenre);
+
+    const matches = matchesSearch && matchesGenre;
 
     comic.style.display = matches ? "" : "none";
 
-    if (matches) {
-      visibleComics++;
-    }
+    if (matches) visibleComics++;
   });
 
   noComicResults.hidden = visibleComics !== 0;
-});
 
+  collectionHeading.textContent = selectedGenre
+    ? selectedGenre.charAt(0).toUpperCase() + selectedGenre.slice(1) + " comics"
+    : "Our collection";
+}
 // Carousel Navigation
 document.getElementById("comicPrev").addEventListener("click", () => {
   comicCarousel.scrollBy({
@@ -1059,7 +1071,13 @@ document.addEventListener("click", event => {
     genresToggle.setAttribute("aria-expanded", "false");
   }
 });
-
+// Apply selected genre to the comic collection
+genreDropdown.querySelectorAll(".genre").forEach(genre => {
+  genre.addEventListener("click", () => {
+    selectedGenre = genre.dataset.genre;
+    filterComics();
+  });
+});
 // Close dropdown when selecting a genre
 genreDropdown.querySelectorAll(".genre").forEach(genre => {
   genre.addEventListener("click", () => {
