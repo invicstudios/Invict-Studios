@@ -68,6 +68,9 @@ nav{display:flex;gap:24px;color:var(--muted);font-size:.92rem}nav a:hover,.activ
 }
 
 .actions{display:flex;gap:10px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:.9rem}.btn.primary{background:linear-gradient(110deg,var(--purple),var(--pink));border:0;color:#fff}.btn:hover{transform:translateY(-1px)}
+  .btn[hidden]{
+  display:none;
+}
 .hero{padding:76px 0 58px;background:radial-gradient(ellipse at 78% 30%,#512b7c66,transparent 38%),radial-gradient(ellipse at 12% 90%,#24245a66,transparent 36%)}
 .eyebrow{color:#c7a9ff;text-transform:uppercase;letter-spacing:.2em;font-size:.76rem;font-weight:800}.hero h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:-.055em;max-width:760px;margin:18px 0}.hero h1 em{font-style:normal;color:#b58cff}.hero p{max-width:590px;color:var(--muted);font-size:1.08rem}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero-note{margin-top:35px;color:#aaa8bd;font-size:.82rem}
@@ -153,6 +156,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 /* Collection heading */
 .carousel-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
   margin-bottom:14px;
 }
 
@@ -624,6 +631,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <!-- Collection heading -->
    <div class="carousel-heading">
   <h3 id="collectionHeading">Our collection</h3>
+  <button type="button" id="allComicsButton" class="btn" hidden>
+    All Comics
+  </button>
 </div>
 
     <!-- Comic carousel -->
@@ -1008,7 +1018,7 @@ const comicCards = comicCarousel.querySelectorAll(".comic");
 comicSearch.addEventListener("input", filterComics);
 // Genre Filtering
 const collectionHeading = document.getElementById("collectionHeading");
-
+const allComicsButton = document.getElementById("allComicsButton");
 let selectedGenre = "";
 
 function filterComics() {
@@ -1037,7 +1047,12 @@ function filterComics() {
   collectionHeading.textContent = selectedGenre
     ? selectedGenre.charAt(0).toUpperCase() + selectedGenre.slice(1) + " comics"
     : "Our collection";
+  allComicsButton.hidden = !selectedGenre;
 }
+  allComicsButton.addEventListener("click", () => {
+  selectedGenre = "";
+  filterComics();
+});
 // Carousel Navigation
 document.getElementById("comicPrev").addEventListener("click", () => {
   comicCarousel.scrollBy({
